@@ -1,0 +1,22 @@
+<a class="item">
+  Chatroom
+</a>
+<a class="item">
+  Messages
+</a>
+<div class="right menu">
+  <div class="ui dropdown item">Account <i class="dropdown icon"></i>
+    <div class="menu">
+      <% if logged_in? %>
+        <%= link_to "Logout", logout_path, data: { turbo_method: :delete }, class: "item" %>
+      <%else%>
+        <%= link_to "Login", login_path, class: "item" %>
+      <%end%>
+    </div>
+  </div>
+  <%if !logged_in?%>
+    <div class="item">
+      <div class="ui primary button">Login</div>
+    </div>
+  <%end%>
+</div>
